@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autoclicker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-container">
+        <h1 class="blood-drip">AUTOCLICKER</h1>
+        <div class="blood-drops">
+          <div class="drop drop1"></div>
+          <div class="drop drop2"></div>
+          <div class="drop drop3"></div>
+          <div class="drop drop4"></div>
+        </div>
+      </div>
+      <div class="status-badge" id="statusBadge">DISABLED</div>
+    </header>
+
+    <!-- Tab Navigation -->
+    <div class="tab-navigation">
+      <button class="tab-btn active" data-tab="clicker">AUTOCLICKER</button>
+      <button class="tab-btn" data-tab="armor">ARMOR SWAP</button>
+    </div>
+
+    <div class="main-content">
+      <!-- AUTOCLICKER TAB -->
+      <div class="tab-content active" id="clickerTab">
+      <!-- CPS Control -->
+      <div class="section">
+        <label class="section-label">
+          Clicks Per Second: <span id="cpsValue" class="value-display">10</span>
+        </label>
+        <input
+          type="range"
+          id="cpsSlider"
+          min="1"
+          max="20"
+          value="10"
+          class="slider"
+        >
+        <div class="slider-marks">
+          <span>1</span>
+          <span>10</span>
+          <span>20</span>
+        </div>
+      </div>
+
+      <!-- Click Type -->
+      <div class="section">
+        <label class="section-label">Click Type</label>
+        <div class="toggle-buttons">
+          <button class="toggle-btn active" data-type="left">Left Click</button>
+          <button class="toggle-btn" data-type="right">Right Click</button>
+        </div>
+      </div>
+
+      <!-- Humanization -->
+      <div class="section">
+        <label class="section-label">
+          <div class="label-with-toggle">
+            <span>Human-Like Randomization</span>
+            <label class="switch">
+              <input type="checkbox" id="humanizationToggle" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </label>
+        <div class="info-text">
+          Adds natural variance to timing to mimic human behavior
+        </div>
+      </div>
+
+      <!-- Soft Aim Assist -->
+      <div class="section">
+        <label class="section-label">
+          <div class="label-with-toggle">
+            <span>Soft Aim Assist</span>
+            <label class="switch">
+              <input type="checkbox" id="aimAssistToggle">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </label>
+        <div class="info-text">
+          Subtle magnetic pull towards targets (color-based detection)
+        </div>
+
+        <div id="aimSettings" style="display: none; margin-top: 15px;">
+          <label class="section-label" style="font-size: 0.85rem; margin-bottom: 8px;">
+            Assist Strength: <span id="aimStrengthValue" class="value-display" style="font-size: 1rem;">50%</span>
+          </label>
+          <input
+            type="range"
+            id="aimStrengthSlider"
+            min="10"
+            max="100"
+            value="50"
+            class="slider"
+          >
+          <div class="slider-marks">
+            <span>Subtle</span>
+            <span>Moderate</span>
+            <span>Strong</span>
+          </div>
+
+          <label class="section-label" style="font-size: 0.85rem; margin-top: 12px; margin-bottom: 8px;">
+            Detection Range: <span id="aimRangeValue" class="value-display" style="font-size: 1rem;">150px</span>
+          </label>
+          <input
+            type="range"
+            id="aimRangeSlider"
+            min="50"
+            max="300"
+            value="150"
+            class="slider"
+          >
+          <div class="slider-marks">
+            <span>Close</span>
+            <span>Medium</span>
+            <span>Far</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toggle Keybind -->
+      <div class="section">
+        <label class="section-label">Toggle Keybind</label>
+        <input
+          type="text"
+          class="keybind-input"
+          id="toggleKeybind"
+          value="F6"
+          readonly
+          placeholder="Click to set..."
+        >
+        <div class="info-text">
+          Press to enable/disable the autoclicker
+        </div>
+      </div>
+
+      <!-- Panic Quit -->
+      <div class="section danger-zone">
+        <button id="panicQuitBtn" class="destruct-button">
+          <span class="skull">☠</span> PANIC QUIT <span class="skull">☠</span>
+        </button>
+        <div class="info-text danger">
+          Immediately stops automation and closes the app
+        </div>
+      </div>
+      </div>
+      <!-- END AUTOCLICKER TAB -->
+
+      <!-- ARMOR SWAP TAB -->
+      <div class="tab-content" id="armorTab">
+        <div id="armorWelcome" style="display: none;">
+          <div class="section">
+            <h2 class="section-label" style="font-size: 1.3rem; margin-bottom: 18px;">WELCOME TO ARMOR SWAP</h2>
+            <div class="info-text" style="margin-bottom: 20px; font-size: 0.95rem; color: #aaa;">
+              Instantly swap between two armor sets in Minecraft with a single keypress.
+            </div>
+            <button id="startCalibrationBtn" class="armor-btn primary">START CALIBRATION</button>
+          </div>
+        </div>
+
+        <div id="armorCalibrationInProgress" style="display: none;">
+          <div class="section">
+            <h2 class="section-label" id="calibrationStepTitle">CALIBRATION</h2>
+            <div class="info-text" style="margin-bottom: 15px; font-size: 1rem; color: #ff4444;" id="calibrationInstruction">
+              Preparing...
+            </div>
+            <div class="calibration-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" id="calibrationProgress" style="width: 0%"></div>
+              </div>
+              <div class="progress-text"><span id="calibrationStepNum">0</span> / 8</div>
+            </div>
+            <button id="cancelCalibrationBtn" class="armor-btn secondary" style="margin-top: 20px;">CANCEL</button>
+          </div>
+        </div>
+
+        <div id="armorConfigured" style="display: none;">
+          <div class="section">
+            <label class="section-label">Armor Swap Hotkey</label>
+            <input
+              type="text"
+              class="keybind-input"
+              id="armorSwapKeybind"
+              value="F7"
+              readonly
+              placeholder="Click to set..."
+            >
+            <div class="info-text">
+              Press to swap between your two armor sets
+            </div>
+          </div>
+
+          <div class="section">
+            <label class="section-label">Click Delay (ms)</label>
+            <input
+              type="range"
+              id="armorDelaySlider"
+              min="10"
+              max="100"
+              value="35"
+              class="slider"
+            >
+            <div class="slider-marks">
+              <span>10ms</span>
+              <span id="armorDelayValue" class="value-display">35ms</span>
+              <span>100ms</span>
+            </div>
+            <div class="info-text">
+              Delay between clicks during swap (lower = faster)
+            </div>
+          </div>
+
+          <div class="section">
+            <button id="testArmorSwapBtn" class="armor-btn primary">TEST ARMOR SWAP</button>
+            <button id="recalibrateBtn" class="armor-btn secondary" style="margin-top: 12px;">RECALIBRATE</button>
+          </div>
+        </div>
+      </div>
+      <!-- END ARMOR SWAP TAB -->
+    </div>
+
+    <footer>
+      <div class="footer-info">
+        <span id="clickCount">0 clicks</span>
+        <span>•</span>
+        <span id="currentMode">Disabled</span>
+      </div>
+      <div class="footer-tip">
+        Minimize to run in background
+      </div>
+    </footer>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

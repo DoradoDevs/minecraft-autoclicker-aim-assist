@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Build output (electron-builder / electron-packager)
+dist/
+dist*/
+build/
+out/
+target/
+.next/
+
+# Python (not used, kept as a safety net)
+.venv/
+venv/
+env/
+__pycache__/
+
+# Environment files (never commit real secrets; .env.example is allowed)
+.env
+.env.*
+!.env.example
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Keys / wallets / certs
+*.pem
+*.key
+id.json
+*keypair*.json
+wallet*.json
+
+# Deploy / tooling config
+.vercel
+.claude
+
+# App state
+armor-settings.json
+
+# Logs and OS cruft
+*.log
+.DS_Store
+Thumbs.db

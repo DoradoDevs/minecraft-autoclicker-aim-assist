@@ -1,0 +1,53 @@
+{
+  "name": "minecraft-autoclicker-aim-assist",
+  "version": "2.0.0",
+  "description": "Windows autoclicker with humanized clicking and color-based aim-assist",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "dev": "electron . --dev",
+    "lint": "node --check main.js && node --check renderer.js && node --check mouse-controller.js && node --check humanizer.js && node --check aim-assist.js"
+  },
+  "keywords": [
+    "autoclicker",
+    "automation",
+    "clicker",
+    "electron",
+    "aim-assist"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "koffi": "^2.9.0"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.example.autoclicker",
+    "productName": "Autoclicker",
+    "files": [
+      "main.js",
+      "renderer.js",
+      "mouse-controller.js",
+      "humanizer.js",
+      "aim-assist.js",
+      "index.html",
+      "styles.css",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": "dir",
+      "sign": null
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "compression": "maximum",
+    "portable": {
+      "artifactName": "Autoclicker.exe"
+    }
+  }
+}
